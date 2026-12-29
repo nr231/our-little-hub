@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Hub 🐾</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fraunces for warm cozy headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        warmwhite: '#FFFDF9',
+                        espresso: '#3B2F2F',
+                        mutedbrown: '#7A6B63',
+                        // Tab 1: Her (Terracotta / Blush)
+                        her: {
+                            light: '#FDF2EE',
+                            soft: '#F6DDD5',
+                            main: '#C86D51',
+                            dark: '#A45038',
+                        },
+                        // Tab 2: Me (Sage Green)
+                        me: {
+                            light: '#F1F6F2',
+                            soft: '#DCE8DF',
+                            main: '#5E8068',
+                            dark: '#46634F',
+                        },
+                        // Tab 3: Cricket (Warm Amber / Honey)
+                        cricket: {
+                            light: '#FCF6EA',
+                            soft: '#F7E7C6',
+                            main: '#C98A2E',
+                            dark: '#A06B1E',
+                        },
+                        // Tab 4: Schedules (Soft Slate-Blue / Lavender)
+                        schedules: {
+                            light: '#F2F4F9',
+                            soft: '#DEE4F2',
+                            main: '#6675A3',
+                            dark: '#4A5780',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #3B2F2F;
+            transition: background-color 0.4s ease;
+        }
+
+        /* Subtle tab fade animation */
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-tab {
+            animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Custom smooth checkbox */
+        .custom-checkbox {
+            transition: all 0.2s ease;
+        }
+        .custom-checkbox:active {
+            transform: scale(0.9);
+        }
+
+        /* Cozy scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DECFC0;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C9B5A3;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-her-soft selection:text-espresso">
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-espresso flex items-center gap-2.5">
+                    Our Little Hub
+                    <span class="inline-block text-2xl sm:text-3xl" aria-hidden="true">☕</span>
+                </h1>
+        <!-- 4-Tab Navigation -->
+        <nav aria-label="Dashboard Tabs" class="bg-warmwhite p-1.5 rounded-2xl border border-[#EAE0D5] shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-8">
+            <!-- Her Tab -->
+            <div class="flex-1 flex items-center relative group">
+                <button
+                    id="tab-btn-her"
+                    onclick="switchTab('her')"
+                    class="w-full flex items-center justify-center gap-2 py-3 px-3 sm:px-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer"
+                >
+                    <span class="text-base sm:text-lg">🌸</span>
+                    <span id="tab-label-her" class="truncate">Her</span>
+                </button>
+                <button
+                    onclick="openRenameModal('her', event)"
+                    title="Customize name"
+                    class="absolute right-2 sm:right-2.5 p-1.5 rounded-lg opacity-60 hover:opacity-100 hover:bg-black/5 transition-all cursor-pointer"
+                    aria-label="Edit name for Her tab"
+                >
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Me Tab -->
+            <div class="flex-1 flex items-center relative group">
+                <button
+                    id="tab-btn-me"
+                    onclick="switchTab('me')"
+                    class="w-full flex items-center justify-center gap-2 py-3 px-3 sm:px-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer"
+                >
+                    <span class="text-base sm:text-lg">🌿</span>
+                    <span id="tab-label-me" class="truncate">Me</span>
+                </button>
+                <button
+                    onclick="openRenameModal('me', event)"
+                    title="Customize name"
+                    class="absolute right-2 sm:right-2.5 p-1.5 rounded-lg opacity-60 hover:opacity-100 hover:bg-black/5 transition-all cursor-pointer"
+                    aria-label="Edit name for Me tab"
+                >
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Cricket Tab -->
+            <div class="flex-1 flex items-center relative group">
+                <button
+                    id="tab-btn-cricket"
+                    onclick="switchTab('cricket')"
+                    class="w-full flex items-center justify-center gap-2 py-3 px-3 sm:px-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer"
+                >
+                    <span class="text-base sm:text-lg">🐾</span>
+                    <span id="tab-label-cricket" class="truncate">Cricket</span>
+                </button>
+            </div>
+
+            <!-- Schedules Tab -->
+            <div class="flex-1 flex items-center relative group">
+                <button
+                    id="tab-btn-schedules"
+                    onclick="switchTab('schedules')"
+                    class="w-full flex items-center justify-center gap-2 py-3 px-3 sm:px-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer"
+                >
+                    <span class="text-base sm:text-lg">🗓️</span>
+                    <span id="tab-label-schedules" class="truncate">Schedules</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Summary / Progress Strip -->
+        <section id="summary-strip" class="rounded-2xl p-5 sm:p-6 mb-8 border transition-colors duration-300 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="flex items-center gap-3.5">
+                    <div id="summary-avatar" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm shrink-0">
+                        🌸
+                    </div>
+                    <div>
+                        <h2 id="summary-title" class="font-serif text-xl sm:text-2xl font-semibold text-espresso">
+                            Her Space
+                        </h2>
+                        <p id="summary-subtitle" class="text-xs sm:text-sm text-mutedbrown">
+                            Cozy plans, little reminders, and upcoming ideas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Counters & Progress Bar (hidden on Schedules tab) -->
+                <div id="summary-stats" class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 flex-1 md:max-w-md">
+                    <div class="flex items-center gap-5">
+                        <div>
+                            <div class="text-xs uppercase tracking-wider font-semibold text-mutedbrown">Open To-Dos</div>
+                            <div id="stat-open-todos" class="text-xl font-bold text-espresso mt-0.5">0</div>
+                        </div>
+                        <div class="w-px h-8 bg-[#E4D8CC]"></div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider font-semibold text-mutedbrown">Things Needed</div>
+                            <div id="stat-open-needs" class="text-xl font-bold text-espresso mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-w-[140px]">
+                        <div class="flex justify-between text-xs font-medium text-mutedbrown mb-1.5">
+                            <span>To-Do Progress</span>
+                            <span id="stat-progress-text">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden border border-black/5">
+                            <div id="stat-progress-bar" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid (4 Card-Based Sections) -->
+        <main id="dashboard-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-tab">
+            <!-- Section 1: To-Dos -->
+            <section class="bg-warmwhite rounded-3xl border border-[#EAE0D5] shadow-sm hover:shadow-md transition-shadow p-5 sm:p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="section-badge w-9 h-9 rounded-xl flex items-center justify-center">
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif text-lg font-semibold text-espresso">To-Dos</h3>
+                            <p id="count-todos" class="text-xs text-mutedbrown">0 remaining</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Input -->
+                <form onsubmit="handleAddItem(event, 'todos')" class="flex gap-2 mb-4">
+                    <input
+                        id="input-todos"
+                        type="text"
+                        placeholder="Add a to-do..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-sm text-espresso placeholder:text-[#A4968C] focus:outline-none focus:ring-2 focus:ring-offset-0 transition-all"
+                        required
+                    >
+                    <button
+                        type="submit"
+                        class="add-btn px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:brightness-95 active:scale-95 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                        aria-label="Add to-do"
+                    >
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Items List -->
+                <ul id="list-todos" class="space-y-2 flex-1 max-h-[340px] overflow-y-auto pr-1"></ul>
+            </section>
+
+            <!-- Section 2: Things We Need -->
+            <section class="bg-warmwhite rounded-3xl border border-[#EAE0D5] shadow-sm hover:shadow-md transition-shadow p-5 sm:p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="section-badge w-9 h-9 rounded-xl flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif text-lg font-semibold text-espresso">Things We Need</h3>
+                            <p id="count-needs" class="text-xs text-mutedbrown">0 needed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Input -->
+                <form onsubmit="handleAddItem(event, 'needs')" class="flex gap-2 mb-4">
+                    <input
+                        id="input-needs"
+                        type="text"
+                        placeholder="Add something we need..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-sm text-espresso placeholder:text-[#A4968C] focus:outline-none focus:ring-2 focus:ring-offset-0 transition-all"
+                        required
+                    >
+                    <button
+                        type="submit"
+                        class="add-btn px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:brightness-95 active:scale-95 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                        aria-label="Add needed item"
+                    >
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Items List -->
+                <ul id="list-needs" class="space-y-2 flex-1 max-h-[340px] overflow-y-auto pr-1"></ul>
+            </section>
+
+            <!-- Section 3: Date Night Ideas / Cricket's Fun Adventures -->
+            <section class="bg-warmwhite rounded-3xl border border-[#EAE0D5] shadow-sm hover:shadow-md transition-shadow p-5 sm:p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="section-badge w-9 h-9 rounded-xl flex items-center justify-center">
+                            <i id="icon-dates" data-lucide="sparkles" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h3 id="title-dates" class="font-serif text-lg font-semibold text-espresso">Date Night Ideas</h3>
+                            <p id="count-dates" class="text-xs text-mutedbrown">0 ideas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Input -->
+                <form onsubmit="handleAddItem(event, 'dates')" class="flex gap-2 mb-4">
+                    <input
+                        id="input-dates"
+                        type="text"
+                        placeholder="Add a date night idea..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-sm text-espresso placeholder:text-[#A4968C] focus:outline-none focus:ring-2 focus:ring-offset-0 transition-all"
+                        required
+                    >
+                    <button
+                        type="submit"
+                        class="add-btn px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:brightness-95 active:scale-95 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                        aria-label="Add idea"
+                    >
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Items List -->
+                <ul id="list-dates" class="space-y-2 flex-1 max-h-[340px] overflow-y-auto pr-1"></ul>
+            </section>
+
+            <!-- Section 4: Daily Routine Ideas -->
+            <section class="bg-warmwhite rounded-3xl border border-[#EAE0D5] shadow-sm hover:shadow-md transition-shadow p-5 sm:p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="section-badge w-9 h-9 rounded-xl flex items-center justify-center">
+                            <i data-lucide="sun" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif text-lg font-semibold text-espresso">Daily Routine Ideas</h3>
+                            <p id="count-routines" class="text-xs text-mutedbrown">0 habits</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Input -->
+                <form onsubmit="handleAddItem(event, 'routines')" class="flex gap-2 mb-4">
+                    <input
+                        id="input-routines"
+                        type="text"
+                        placeholder="Add a habit or routine idea..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-sm text-espresso placeholder:text-[#A4968C] focus:outline-none focus:ring-2 focus:ring-offset-0 transition-all"
+                        required
+                    >
+                    <button
+                        type="submit"
+                        class="add-btn px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:brightness-95 active:scale-95 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                        aria-label="Add routine idea"
+                    >
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Items List -->
+                <ul id="list-routines" class="space-y-2 flex-1 max-h-[340px] overflow-y-auto pr-1"></ul>
+            </section>
+        </main>
+
+        <!-- Schedules Section (4th Tab View) -->
+        <section id="schedules-view" class="hidden animate-tab">
+            <div class="bg-warmwhite rounded-3xl border border-[#EAE0D5] shadow-sm p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-schedules-soft text-schedules-dark flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso">Combined Class Schedules</h3>
+                            <p class="text-xs sm:text-sm text-mutedbrown">Upload a screenshot of your schedules together so it's always one tap away.</p>
+                        </div>
+                    </div>
+
+                    <!-- Replace / Remove Actions (shown when an image is uploaded) -->
+                    <div id="schedule-actions" class="hidden flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            onclick="openScheduleLightbox()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-schedules-soft text-schedules-dark hover:brightness-95 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                        >
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            Zoom
+                        </button>
+                        <button
+                            type="button"
+                            onclick="triggerScheduleUpload()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-schedules-main text-white hover:bg-schedules-dark text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                        >
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            Replace
+                        </button>
+                        <button
+                            type="button"
+                            onclick="removeScheduleImage()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                        >
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            Remove
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden File Input -->
+                <input
+                    id="schedule-file-input"
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="handleScheduleFileSelect(event)"
+                >
+
+                <!-- Upload Dropzone (shown when no image uploaded) -->
+                <div
+                    id="schedule-dropzone"
+                    onclick="triggerScheduleUpload()"
+                    ondragover="handleScheduleDragOver(event)"
+                    ondragleave="handleScheduleDragLeave(event)"
+                    ondrop="handleScheduleDrop(event)"
+                    class="border-2 border-dashed border-[#C7D1E8] bg-schedules-light/60 hover:bg-schedules-light rounded-2xl p-10 sm:p-14 text-center transition-all cursor-pointer group"
+                >
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white shadow-sm flex items-center justify-center text-schedules-main group-hover:scale-105 transition-transform">
+                        <i data-lucide="image-plus" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-serif text-lg font-semibold text-espresso mb-1">Drop your schedule screenshot here</h4>
+                    <p class="text-sm text-mutedbrown mb-4">or click to browse your device (PNG, JPG, WebP)</p>
+                    <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-schedules-main text-white text-sm font-semibold shadow-sm group-hover:bg-schedules-dark transition-colors">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        Choose Image
+                    </span>
+                </div>
+
+                <!-- Image Preview Area (shown when image is uploaded) -->
+                <div id="schedule-preview-wrap" class="hidden">
+                    <div
+                        onclick="openScheduleLightbox()"
+                        class="relative rounded-2xl overflow-hidden border border-[#DEE4F2] bg-[#F8F9FC] cursor-zoom-in group shadow-sm"
+                    >
+                        <img
+                            id="schedule-preview-img"
+                            src=""
+                            alt="Combined class schedules screenshot"
+                            class="w-full h-auto max-h-[600px] object-contain mx-auto"
+                        >
+                        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/10 transition-colors flex items-end justify-center p-4 pointer-events-none">
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-espresso/85 text-warmwhite text-xs font-medium shadow-md">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                Click to view full-screen
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional Short Notes Field -->
+                <div class="mt-6 pt-6 border-t border-[#EAE0D5]">
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="schedule-notes" class="text-sm font-semibold text-espresso flex items-center gap-2">
+                            <i data-lucide="sticky-note" class="w-4 h-4 text-schedules-main"></i>
+                            Semester Notes & Reminders
+                        </label>
+                        <span id="schedule-notes-status" class="text-xs text-mutedbrown">Auto-saves</span>
+                    </div>
+                    <textarea
+                        id="schedule-notes"
+                        rows="3"
+                        placeholder="e.g., Spring 2027 — Free together Tuesdays & Thursdays after 2:30 PM..."
+                        oninput="handleScheduleNotesInput()"
+                        class="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-sm text-espresso placeholder:text-[#A4968C] focus:outline-none focus:ring-2 focus:ring-schedules-main/40 transition-all resize-y"
+                    ></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center text-xs text-mutedbrown">
+            Made with love for us & Cricket 🐾
+        </footer>
+    </div>
+
+    <!-- Full-Screen Schedule Lightbox Modal -->
+    <div
+        id="schedule-lightbox"
+        onclick="closeScheduleLightbox()"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/85 backdrop-blur-sm p-3 sm:p-6"
+    >
+        <button
+            type="button"
+            onclick="closeScheduleLightbox()"
+            class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+            aria-label="Close full-screen view"
+        >
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div onclick="event.stopPropagation()" class="w-full h-full flex items-center justify-center overflow-auto">
+            <img
+                id="schedule-lightbox-img"
+                src=""
+                alt="Combined class schedules full-screen view"
+                class="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+            >
+        </div>
+    </div>
+
+    <!-- Custom Rename Modal (No prompt/alert) -->
+    <div id="rename-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/40 backdrop-blur-sm p-4">
+        <div class="bg-warmwhite w-full max-w-sm rounded-3xl border border-[#EAE0D5] shadow-xl p-6 animate-tab">
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-1">Customize Tab Name</h3>
+            <p class="text-sm text-mutedbrown mb-4">Enter a display name for this tab.</p>
+            <form onsubmit="saveCustomName(event)">
+                <input
+                    id="rename-input"
+                    type="text"
+                    maxlength="24"
+                    placeholder="e.g. Sarah"
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-espresso focus:outline-none focus:ring-2 focus:ring-her-main mb-5"
+                    required
+                >
+                <div class="flex justify-end gap-2">
+                    <button
+                        type="button"
+                        onclick="closeRenameModal()"
+                        class="px-4 py-2 rounded-xl text-sm font-medium text-mutedbrown hover:bg-[#FAF6F0] transition-colors cursor-pointer"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-espresso hover:bg-espresso/90 transition-colors cursor-pointer"
+                    >
+                        Save Name
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-espresso text-warmwhite text-sm font-medium shadow-lg transition-all"></div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment globals
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-couple-hub';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let activeTab = 'her';
+        let editingTabKey = null;
+
+        // Default tab metadata & themes
+        const TAB_CONFIG = {
+            her: {
+                defaultName: 'Her',
+                avatar: '🌸',
+                subtitle: 'Cozy plans, little reminders, and upcoming ideas.',
+                datesTitle: 'Date Night Ideas',
+                datesPlaceholder: 'Add a date night idea...',
+                needsPlaceholder: 'Add something we need...',
+                todoPlaceholder: 'Add a to-do...',
+                routinePlaceholder: 'Add a habit or routine idea...',
+                colors: {
+                    bg: '#FDF8F6',
+                    tabActive: 'bg-her-soft text-her-dark shadow-sm',
+                    summaryBg: 'bg-her-light border-her-soft',
+                    avatarBg: 'bg-white text-her-main',
+                    progressBar: '#C86D51',
+                    badgeBg: 'bg-her-soft text-her-dark',
+                    addBtn: 'bg-her-main hover:bg-her-dark',
+                    checkbox: 'border-her-main/50 text-her-main',
+                    checkboxChecked: 'bg-her-main border-her-main text-white',
+                    ring: 'focus:ring-her-main/40',
+                }
+            },
+            me: {
+                defaultName: 'Me',
+                avatar: '🌿',
+                subtitle: 'Projects, errands, and ideas to make life smoother.',
+                datesTitle: 'Date Night Ideas',
+                datesPlaceholder: 'Add a date night idea...',
+                needsPlaceholder: 'Add something we need...',
+                todoPlaceholder: 'Add a to-do...',
+                routinePlaceholder: 'Add a habit or routine idea...',
+                colors: {
+                    bg: '#F4F8F5',
+                    tabActive: 'bg-me-soft text-me-dark shadow-sm',
+                    summaryBg: 'bg-me-light border-me-soft',
+                    avatarBg: 'bg-white text-me-main',
+                    progressBar: '#5E8068',
+                    badgeBg: 'bg-me-soft text-me-dark',
+                    addBtn: 'bg-me-main hover:bg-me-dark',
+                    checkbox: 'border-me-main/50 text-me-main',
+                    checkboxChecked: 'bg-me-main border-me-main text-white',
+                    ring: 'focus:ring-me-main/40',
+                }
+            },
+            cricket: {
+                defaultName: 'Cricket',
+                avatar: '🐾',
+                subtitle: 'Treats, adventures, vet reminders, and good-dog routines.',
+                datesTitle: 'Fun Adventures & Outings',
+                datesPlaceholder: 'Add a park, trail, or adventure...',
+                needsPlaceholder: 'e.g., Freeze-dried liver treats, squeaky toy...',
+                todoPlaceholder: 'e.g., Vet checkup, nail trim...',
+                routinePlaceholder: 'e.g., 15-min sniff walk before dinner...',
+                colors: {
+                    bg: '#FCF8F0',
+                    tabActive: 'bg-cricket-soft text-cricket-dark shadow-sm',
+                    summaryBg: 'bg-cricket-light border-cricket-soft',
+                    avatarBg: 'bg-white text-cricket-main',
+                    progressBar: '#C98A2E',
+                    badgeBg: 'bg-cricket-soft text-cricket-dark',
+                    addBtn: 'bg-cricket-main hover:bg-cricket-dark',
+                    checkbox: 'border-cricket-main/50 text-cricket-main',
+                    checkboxChecked: 'bg-cricket-main border-cricket-main text-white',
+                    ring: 'focus:ring-cricket-main/40',
+                }
+            },
+            schedules: {
+                defaultName: 'Schedules',
+                avatar: '🗓️',
+                subtitle: 'Our combined class schedules, all in one cozy spot.',
+                colors: {
+                    bg: '#F4F6FB',
+                    tabActive: 'bg-schedules-soft text-schedules-dark shadow-sm',
+                    summaryBg: 'bg-schedules-light border-schedules-soft',
+                    avatarBg: 'bg-white text-schedules-main',
+                    progressBar: '#6675A3',
+                    badgeBg: 'bg-schedules-soft text-schedules-dark',
+                    addBtn: 'bg-schedules-main hover:bg-schedules-dark',
+                    checkbox: 'border-schedules-main/50 text-schedules-main',
+                    checkboxChecked: 'bg-schedules-main border-schedules-main text-white',
+                    ring: 'focus:ring-schedules-main/40',
+                }
+            }
+        };
+
+        // In-memory state synced with Firestore (starts completely empty)
+        let tabNames = {
+            her: 'Her',
+            me: 'Me',
+            cricket: 'Cricket',
+            schedules: 'Schedules'
+        };
+        let items = [];
+        let scheduleData = {
+            imageDataUrl: '',
+            notes: '',
+            updatedAt: 0
+        };
+        let notesSaveTimer = null;
+
+        // UI helper: show toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function setSyncStatus(status, colorClass) {
+            const dot = document.getElementById('sync-dot');
+            const text = document.getElementById('sync-text');
+            dot.className = `w-2 h-2 rounded-full ${colorClass}`;
+            text.textContent = status;
+        }
+
+        // Escape HTML safely
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Render entire UI based on activeTab & state
+        function renderUI() {
+            const config = TAB_CONFIG[activeTab];
+            const c = config.colors;
+
+            // Subtle page background shift
+            document.body.style.backgroundColor = c.bg;
+
+            // Update tab button styles & labels
+            ['her', 'me', 'cricket', 'schedules'].forEach(key => {
+                const btn = document.getElementById(`tab-btn-${key}`);
+                const label = document.getElementById(`tab-label-${key}`);
+                label.textContent = tabNames[key] || TAB_CONFIG[key].defaultName;
+
+                if (key === activeTab) {
+                    btn.className = `w-full flex items-center justify-center gap-2 py-3 px-3 sm:px-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer ${TAB_CONFIG[key].colors.tabActive}`;
+                } else {
+                    btn.className = 'w-full flex items-center justify-center gap-2 py-3 px-3 sm:px-4 rounded-xl font-medium text-sm sm:text-base text-mutedbrown hover:text-espresso hover:bg-[#FAF6F0] transition-all duration-200 cursor-pointer';
+                }
+            });
+
+            // Summary strip theme & copy
+            const strip = document.getElementById('summary-strip');
+            strip.className = `rounded-2xl p-5 sm:p-6 mb-8 border transition-colors duration-300 shadow-sm ${c.summaryBg}`;
+
+            const avatar = document.getElementById('summary-avatar');
+            avatar.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm shrink-0 ${c.avatarBg}`;
+            avatar.textContent = config.avatar;
+
+            const displayName = tabNames[activeTab] || config.defaultName;
+            document.getElementById('summary-title').textContent = activeTab === 'schedules' ? 'Our Schedules' : `${displayName}'s Space`;
+            document.getElementById('summary-subtitle').textContent = config.subtitle;
+
+            // Toggle between 4-card grid and Schedules view
+            const dashboardGrid = document.getElementById('dashboard-grid');
+            const schedulesView = document.getElementById('schedules-view');
+            const summaryStats = document.getElementById('summary-stats');
+
+            if (activeTab === 'schedules') {
+                dashboardGrid.classList.add('hidden');
+                summaryStats.classList.add('hidden');
+                schedulesView.classList.remove('hidden');
+                renderScheduleView();
+                lucide.createIcons();
+                return;
+            } else {
+                schedulesView.classList.add('hidden');
+                dashboardGrid.classList.remove('hidden');
+                summaryStats.classList.remove('hidden');
+            }
+
+            // Section titles & placeholders
+            document.getElementById('title-dates').textContent = config.datesTitle;
+            document.getElementById('input-todos').placeholder = config.todoPlaceholder;
+            document.getElementById('input-needs').placeholder = config.needsPlaceholder;
+            document.getElementById('input-dates').placeholder = config.datesPlaceholder;
+            document.getElementById('input-routines').placeholder = config.routinePlaceholder;
+
+            // Apply accent classes to badges, buttons, inputs
+            document.querySelectorAll('.section-badge').forEach(el => {
+                el.className = `section-badge w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${c.badgeBg}`;
+            });
+            document.querySelectorAll('.add-btn').forEach(el => {
+                el.className = `add-btn px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:brightness-95 active:scale-95 transition-all cursor-pointer flex items-center justify-center shrink-0 ${c.addBtn}`;
+            });
+            ['todos', 'needs', 'dates', 'routines'].forEach(sec => {
+                const input = document.getElementById(`input-${sec}`);
+                input.className = `flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-sm text-espresso placeholder:text-[#A4968C] focus:outline-none focus:ring-2 focus:ring-offset-0 transition-all ${c.ring}`;
+            });
+
+            // Filter items for current tab
+            const tabItems = items.filter(i => i.tab === activeTab);
+
+            // Compute summary stats
+            const todos = tabItems.filter(i => i.section === 'todos');
+            const openTodos = todos.filter(i => !i.done).length;
+            const completedTodos = todos.filter(i => i.done).length;
+            const progressPct = todos.length > 0 ? Math.round((completedTodos / todos.length) * 100) : 0;
+
+            const needs = tabItems.filter(i => i.section === 'needs');
+            const openNeeds = needs.filter(i => !i.done).length;
+
+            document.getElementById('stat-open-todos').textContent = openTodos;
+            document.getElementById('stat-open-needs').textContent = openNeeds;
+            document.getElementById('stat-progress-text').textContent = `${progressPct}%`;
+            const bar = document.getElementById('stat-progress-bar');
+            bar.style.width = `${progressPct}%`;
+            bar.style.backgroundColor = c.progressBar;
+
+            // Render each of the 4 lists
+            renderList('todos', todos, c);
+            renderList('needs', needs, c);
+            renderList('dates', tabItems.filter(i => i.section === 'dates'), c);
+            renderList('routines', tabItems.filter(i => i.section === 'routines'), c);
+
+            // Re-init Lucide icons
+            lucide.createIcons();
+        }
+
+        function renderScheduleView() {
+            const dropzone = document.getElementById('schedule-dropzone');
+            const previewWrap = document.getElementById('schedule-preview-wrap');
+            const previewImg = document.getElementById('schedule-preview-img');
+            const lightboxImg = document.getElementById('schedule-lightbox-img');
+            const actions = document.getElementById('schedule-actions');
+            const notesEl = document.getElementById('schedule-notes');
+
+            if (scheduleData.imageDataUrl) {
+                dropzone.classList.add('hidden');
+                previewWrap.classList.remove('hidden');
+                actions.classList.remove('hidden');
+                previewImg.src = scheduleData.imageDataUrl;
+                lightboxImg.src = scheduleData.imageDataUrl;
+            } else {
+                dropzone.classList.remove('hidden');
+                previewWrap.classList.add('hidden');
+                actions.classList.add('hidden');
+                previewImg.src = '';
+                lightboxImg.src = '';
+            }
+
+            if (document.activeElement !== notesEl) {
+                notesEl.value = scheduleData.notes || '';
+            }
+        }
+
+        function renderList(section, listItems, colors) {
+            const ul = document.getElementById(`list-${section}`);
+            const countEl = document.getElementById(`count-${section}`);
+
+            // Sort: pinned/favorited first, incomplete before completed, then newest
+            const sorted = [...listItems].sort((a, b) => {
+                if (section === 'routines' && a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+                if (section === 'dates' && a.favorite !== b.favorite) return a.favorite ? -1 : 1;
+                if (a.done !== b.done) return a.done ? 1 : -1;
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+
+            // Update count subtitle
+            const openCount = sorted.filter(i => !i.done).length;
+            if (section === 'todos') countEl.textContent = `${openCount} remaining`;
+            else if (section === 'needs') countEl.textContent = `${openCount} needed`;
+            else if (section === 'dates') countEl.textContent = `${sorted.length} idea${sorted.length === 1 ? '' : 's'}`;
+            else if (section === 'routines') countEl.textContent = `${sorted.length} habit${sorted.length === 1 ? '' : 's'}`;
+
+            if (sorted.length === 0) {
+                ul.innerHTML = `
+                    <li class="py-8 text-center text-sm text-[#A4968C] border border-dashed border-[#E6DACB] rounded-2xl bg-[#FAF6F0]/50">
+                        Nothing here yet — add your first item above!
+                    </li>
+                `;
+                return;
+            }
+
+            ul.innerHTML = sorted.map(item => {
+                const isDone = Boolean(item.done);
+                const textClass = isDone ? 'line-through text-[#A4968C]' : 'text-espresso';
+                const rowBg = isDone ? 'bg-[#FAF6F0]/60 opacity-80' : 'bg-[#FAF6F0] hover:bg-[#F5EFE7]';
+                const checkBtnClass = isDone ? colors.checkboxChecked : `bg-white ${colors.checkbox}`;
+
+                // Extra action button for Dates (Favorite/Star) or Routines (Pin)
+                let extraBtn = '';
+                if (section === 'dates') {
+                    const starColor = item.favorite ? 'text-amber-500 fill-amber-400' : 'text-[#B5A79C] hover:text-amber-500';
+                    extraBtn = `
+                        <button
+                            onclick="toggleFavorite('${item.id}', ${!item.favorite})"
+                            title="${item.favorite ? 'Remove favorite' : 'Favorite idea'}"
+                            class="p-1.5 rounded-lg hover:bg-black/5 transition-colors cursor-pointer ${starColor}"
+                            aria-label="Favorite item"
+                        >
+                            <i data-lucide="star" class="w-4 h-4 ${item.favorite ? 'fill-current' : ''}"></i>
+                        </button>
+                    `;
+                } else if (section === 'routines') {
+                    const pinColor = item.pinned ? 'text-espresso fill-espresso' : 'text-[#B5A79C] hover:text-espresso';
+                    extraBtn = `
+                        <button
+                            onclick="togglePin('${item.id}', ${!item.pinned})"
+                            title="${item.pinned ? 'Unpin habit' : 'Pin to top'}"
+                            class="p-1.5 rounded-lg hover:bg-black/5 transition-colors cursor-pointer ${pinColor}"
+                            aria-label="Pin item"
+                        >
+                            <i data-lucide="pin" class="w-4 h-4 ${item.pinned ? 'fill-current' : ''}"></i>
+                        </button>
+                    `;
+                }
+
+                return `
+                    <li class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent hover:border-[#E6DACB] transition-all ${rowBg}">
+                        <button
+                            onclick="toggleDone('${item.id}', ${!isDone})"
+                            class="custom-checkbox w-5 h-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer ${checkBtnClass}"
+                            aria-label="${isDone ? 'Mark incomplete' : 'Mark complete'}"
+                        >
+                            ${isDone ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+                        </button>
+
+                        <span class="flex-1 text-sm leading-snug break-words ${textClass}">${escapeHtml(item.text)}</span>
+
+                        <div class="flex items-center gap-0.5 shrink-0">
+                            ${extraBtn}
+                            <button
+                                onclick="deleteItem('${item.id}')"
+                                title="Delete"
+                                class="p-1.5 rounded-lg text-[#B5A79C] hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer opacity-70 sm:opacity-0 sm:group-hover:opacity-100"
+                                aria-label="Delete item"
+                            >
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // Switch Tabs
+        window.switchTab = function(tabKey) {
+            if (activeTab === tabKey) return;
+            activeTab = tabKey;
+            const targetView = tabKey === 'schedules'
+                ? document.getElementById('schedules-view')
+                : document.getElementById('dashboard-grid');
+            targetView.classList.remove('animate-tab');
+            void targetView.offsetWidth; // trigger reflow for smooth animation
+            targetView.classList.add('animate-tab');
+            renderUI();
+        };
+
+        // Schedule Image Upload, Compression & Lightbox Handlers
+        window.triggerScheduleUpload = function() {
+            document.getElementById('schedule-file-input').click();
+        };
+
+        window.handleScheduleDragOver = function(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('border-schedules-main', 'bg-schedules-soft/50');
+        };
+
+        window.handleScheduleDragLeave = function(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-schedules-main', 'bg-schedules-soft/50');
+        };
+
+        window.handleScheduleDrop = function(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-schedules-main', 'bg-schedules-soft/50');
+            const file = event.dataTransfer?.files?.[0];
+            if (file) processScheduleFile(file);
+        };
+
+        window.handleScheduleFileSelect = function(event) {
+            const file = event.target.files?.[0];
+            if (file) processScheduleFile(file);
+            event.target.value = '';
+        };
+
+        function processScheduleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = async function() {
+                    // Compress & resize so it fits cleanly inside Firestore (1MB document limit)
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    const maxDim = 1400;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Try high quality JPEG, stepping down if needed to stay well under 1MB
+                    let quality = 0.82;
+                    let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    while (dataUrl.length > 850000 && quality > 0.35) {
+                        quality -= 0.1;
+                        dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    }
+
+                    scheduleData.imageDataUrl = dataUrl;
+                    scheduleData.updatedAt = Date.now();
+                    renderScheduleView();
+                    await saveScheduleToCloud('Schedule uploaded!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.removeScheduleImage = async function() {
+            scheduleData.imageDataUrl = '';
+            scheduleData.updatedAt = Date.now();
+            renderScheduleView();
+            await saveScheduleToCloud('Schedule removed');
+        };
+
+        window.handleScheduleNotesInput = function() {
+            const notesEl = document.getElementById('schedule-notes');
+            const statusEl = document.getElementById('schedule-notes-status');
+            scheduleData.notes = notesEl.value;
+            statusEl.textContent = 'Saving...';
+
+            clearTimeout(notesSaveTimer);
+            notesSaveTimer = setTimeout(async () => {
+                scheduleData.updatedAt = Date.now();
+                await saveScheduleToCloud();
+                statusEl.textContent = 'Saved';
+            }, 600);
+        };
+
+        async function saveScheduleToCloud(toastMsg) {
+            if (db && currentUser) {
+                try {
+                    const schedRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'schedule');
+                    await setDoc(schedRef, scheduleData, { merge: true });
+                    if (toastMsg) showToast(toastMsg);
+                } catch (err) {
+                    console.error('Error saving schedule:', err);
+                    showToast('Could not save schedule to cloud');
+                }
+            } else if (toastMsg) {
+                showToast(toastMsg);
+            }
+        }
+
+        window.openScheduleLightbox = function() {
+            if (!scheduleData.imageDataUrl) return;
+            const lb = document.getElementById('schedule-lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        };
+
+        window.closeScheduleLightbox = function() {
+            const lb = document.getElementById('schedule-lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        };
+
+        // Rename Modal Handlers
+        window.openRenameModal = function(tabKey, event) {
+            event.stopPropagation();
+            editingTabKey = tabKey;
+            const input = document.getElementById('rename-input');
+            input.value = tabNames[tabKey] || TAB_CONFIG[tabKey].defaultName;
+            const modal = document.getElementById('rename-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 50);
+        };
+
+        window.closeRenameModal = function() {
+            const modal = document.getElementById('rename-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            editingTabKey = null;
+        };
+
+        window.saveCustomName = async function(event) {
+            event.preventDefault();
+            if (!editingTabKey) return;
+            const newName = document.getElementById('rename-input').value.trim();
+            if (!newName) return;
+
+            tabNames[editingTabKey] = newName;
+            renderUI();
+            closeRenameModal();
+
+            if (db && currentUser) {
+                try {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'tabNames');
+                    await setDoc(settingsRef, tabNames, { merge: true });
+                    showToast(`Updated name to "${newName}"`);
+                } catch (err) {
+                    console.error('Error saving name:', err);
+                    showToast('Could not save name to cloud');
+                }
+            }
+        };
+
+        // CRUD Operations
+        window.handleAddItem = async function(event, section) {
+            event.preventDefault();
+            const input = document.getElementById(`input-${section}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+
+            const newItem = {
+                tab: activeTab,
+                section: section,
+                text: text,
+                done: false,
+                favorite: false,
+                pinned: false,
+                createdAt: Date.now()
+            };
+
+            if (db && currentUser) {
+                try {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'hub_items');
+                    await addDoc(colRef, newItem);
+                } catch (err) {
+                    console.error('Error adding item:', err);
+                    showToast('Error adding item');
+                }
+            } else {
+                // Fallback for local preview if no Firebase config
+                items.push({ id: 'local-' + Date.now(), ...newItem });
+                renderUI();
+            }
+        };
+
+        window.toggleDone = async function(id, newVal) {
+            if (db && currentUser && !id.startsWith('local-')) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hub_items', id), { done: newVal });
+                } catch (err) {
+                    console.error('Error toggling done:', err);
+                }
+            } else {
+                const target = items.find(i => i.id === id);
+                if (target) target.done = newVal;
+                renderUI();
+            }
+        };
+
+        window.toggleFavorite = async function(id, newVal) {
+            if (db && currentUser && !id.startsWith('local-')) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hub_items', id), { favorite: newVal });
+                } catch (err) {
+                    console.error('Error toggling favorite:', err);
+                }
+            } else {
+                const target = items.find(i => i.id === id);
+                if (target) target.favorite = newVal;
+                renderUI();
+            }
+        };
+
+        window.togglePin = async function(id, newVal) {
+            if (db && currentUser && !id.startsWith('local-')) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hub_items', id), { pinned: newVal });
+                } catch (err) {
+                    console.error('Error toggling pin:', err);
+                }
+            } else {
+                const target = items.find(i => i.id === id);
+                if (target) target.pinned = newVal;
+                renderUI();
+            }
+        };
+
+        window.deleteItem = async function(id) {
+            if (db && currentUser && !id.startsWith('local-')) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hub_items', id));
+                } catch (err) {
+                    console.error('Error deleting item:', err);
+                }
+            } else {
+                items = items.filter(i => i.id !== id);
+                renderUI();
+            }
+        };
+
+        // Initialize Firebase & Real-Time Listeners
+        async function initApp() {
+            if (!firebaseConfig) {
+                setSyncStatus('Local Preview', 'bg-amber-400');
+                renderUI();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate first (Rule 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+
+                if (!currentUser) {
+                    setSyncStatus('Offline', 'bg-red-400');
+                    renderUI();
+                    return;
+                }
+
+                // Listen to custom tab names
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'tabNames');
+                onSnapshot(settingsRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.her) tabNames.her = data.her;
+                        if (data.me) tabNames.me = data.me;
+                        if (data.cricket) tabNames.cricket = data.cricket;
+                        renderUI();
+                    }
+                }, (err) => {
+                    console.error('Settings snapshot error:', err);
+                });
+
+                // Listen to shared schedule screenshot & notes
+                const schedRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'schedule');
+                onSnapshot(schedRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        scheduleData.imageDataUrl = data.imageDataUrl || '';
+                        scheduleData.notes = data.notes || '';
+                        scheduleData.updatedAt = data.updatedAt || 0;
+                        if (activeTab === 'schedules') renderScheduleView();
+                    }
+                }, (err) => {
+                    console.error('Schedule snapshot error:', err);
+                });
+
+                // Listen to all hub items in real time (no pre-populated seeding)
+                const itemsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'hub_items');
+                onSnapshot(itemsColRef, (snapshot) => {
+                    items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    setSyncStatus('Synced together', 'bg-emerald-500');
+                    renderUI();
+                }, (err) => {
+                    console.error('Items snapshot error:', err);
+                    setSyncStatus('Sync error', 'bg-red-400');
+                });
+
+            } catch (err) {
+                console.error('Initialization error:', err);
+                setSyncStatus('Connection issue', 'bg-red-400');
+                renderUI();
+            }
+        }
+
+        // Start app
+        renderUI();
+        initApp();
+    </script>
+</body>
+</html>
